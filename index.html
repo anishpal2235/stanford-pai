@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Nervous Nineties</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <b class="score" aria-label="96 runs, not out">96*</b>
+    <h1>The nervous nineties</h1>
+    <p>Four runs from a century. Is the next ball riskier than it was ten runs ago?</p>
+  </header>
+
+  <section>
+    <h2>Make your prediction</h2>
+    <label for="prediction">How does dismissal risk per legal ball change from the eighties to the nineties?</label>
+    <select id="prediction">
+      <option>Undecided</option><option>Higher</option><option>Lower</option><option>About the same</option>
+    </select>
+    <button id="demo">Show worked example</button>
+  </section>
+
+  <section id="results" hidden>
+    <h2 id="source"></h2>
+    <table>
+      <thead><tr><th scope="col">Starting score</th><th scope="col">80–89</th><th scope="col">90–99</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Legal balls</th><td></td><td></td></tr>
+        <tr><th scope="row">Striker dismissals</th><td></td><td></td></tr>
+        <tr class="answer"><th scope="row">Chance of dismissal</th><td></td><td></td></tr>
+        <tr><th scope="row">Boundaries per 100 balls</th><td></td><td></td></tr>
+        <tr><th scope="row">Dot balls per 100 balls</th><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p id="finding" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Use match data</h2>
+    <label for="report">Load a results file from the Python program</label>
+    <input id="report" type="file" accept=".json">
+    <p id="error" role="alert"></p>
+    <details><summary>How to run the project</summary>
+      <p>Download the ODI JSON ZIP from <a href="https://cricsheet.org/downloads/">Cricsheet</a>. Put it beside the Python files and run:</p>
+      <pre>python analyze.py odis_json.zip</pre>
+      <p>Load <code>development.json</code> above. For each range, the model estimates one conditional probability: striker dismissals divided by legal balls that started in that range. This fraction is the maximum likelihood estimate for a binary outcome.</p>
+      <p>About one match in five is held out. After fixing your prediction, run the command below once and load <code>test.json</code> to compare the pattern in new matches.</p>
+      <pre>python analyze.py odis_json.zip --test</pre>
+      <p>A boundary is a four or six hit by the striker. A dot adds zero team runs. These counts describe play. The batter’s intentions are unknown.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>
